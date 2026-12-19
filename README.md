@@ -2,6 +2,8 @@
 
 Catch the structural problems that slip through code review: copied code, import loops, and code reaching where it shouldn't. On every pull request this Action posts one plain-English comment about what the change really touches, and it can fail the check when a change breaks a rule your team chose.
 
+The Action is free to use and needs no account.
+
 [Website](https://codeplumb.dev) · [CodePlumb on GitHub](https://github.com/jbknick/codeplumb) · [Install guide](https://codeplumb.dev/install/) · [Pricing](https://codeplumb.dev/pricing/)
 
 ## Why you might want it
@@ -96,7 +98,7 @@ To let one finding through, `codeplumb waive <key> --reason <text> [--days N]` a
 
 ### Rule changes need a lead's approval
 
-A pull request that changes anything under `.codeplumb/` needs an approving review from an owner of `.codeplumb/` in the base commit's `CODEOWNERS` (for example `/.codeplumb/ @lead-ana`), on the pull request's current head commit. The author's own approval doesn't count. If the base commit's rules block anything, a missing approval fails the job; otherwise it's a warning. The `pull_request_review` trigger in the quick start re-runs the job when a review is submitted or dismissed, so an approval turns the check green without a new push.
+A pull request that changes anything under `.codeplumb/` needs an approving review from an owner of `.codeplumb/` in the base commit's `CODEOWNERS` (for example `/.codeplumb/ @lead-ana`), on the pull request's current head commit. The author's own approval doesn't count. If the base commit's rules block anything, a missing approval fails the job; otherwise it's a warning. With blocking rules and no `CODEOWNERS` file, a `.codeplumb/` change fails as unapproved. The `pull_request_review` trigger in the quick start re-runs the job when a review is submitted or dismissed, so an approval turns the check green without a new push.
 
 If the owner is a team, the workflow token can't see who's in it, and the gate warns `cannot verify team owners; require code owner review in branch protection`. In that case, turn on required code owner review in branch protection.
 
@@ -138,7 +140,7 @@ The [security brief](https://github.com/jbknick/codeplumb/blob/main/action/SECUR
 
 ## Free to use
 
-The Action and the gate are free and need no account. CodePlumb is open source under AGPL-3.0.
+The Action and the gate are free and need no account. CodePlumb is open source under Apache-2.0.
 
 [CodePlumb Team](https://codeplumb.dev/pricing/) plans add a hosted hub for your team: warnings when open pull requests or branches touch the same code, a shared baseline, and your repos' health over time. The `team-*` inputs connect the Action to it.
 
