@@ -204,4 +204,4 @@ No input is required. Every input, its default and what it does are in the [Acti
 
 ## Version
 
-This release installs CodePlumb 0.15.4 (codeplumb-0.15.4.tgz, SHA-256 `6bcfb540897ac1f7989fd05a901f1371ee373ed5fc32b40f56122564c1364736`).
+This release installs CodePlumb 0.16.0 (codeplumb-0.16.0.tgz, SHA-256 `71f4f8c9c3b7f68e0b2898bcbc219b5b15e86c237444907a3796d22d1c863052`).
